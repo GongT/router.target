@@ -1,0 +1,9 @@
+[Unit]
+Description=Router lab ISP local authentication
+Requires=isp-network.service
+After=isp-network.service
+PartOf=isp-ppp.target
+
+[Service]
+ExecStart=/usr/sbin/radiusd -f -d /etc/router-lab/radius
+Restart=on-failure

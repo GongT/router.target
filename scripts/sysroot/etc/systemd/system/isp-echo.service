@@ -1,0 +1,9 @@
+[Unit]
+Description=Router lab ISP HTTP host echo
+Requires=isp-network.service
+After=isp-network.service
+PartOf=isp-ppp.target
+
+[Service]
+ExecStart=/usr/bin/python3 -u /usr/local/libexec/isp-echo.py
+Restart=on-failure

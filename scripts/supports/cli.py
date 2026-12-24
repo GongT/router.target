@@ -101,6 +101,10 @@ def build_parser() -> argparse.ArgumentParser:
             optional=action == "status",
         )
         link.add_argument("--interface", choices=("lan", "wan"), help=m(10309))
+    isp = commands.add_parser("isp", help=m(10327))
+    isp_commands = isp.add_subparsers(dest="action", required=True)
+    mode = isp_commands.add_parser("mode", help=m(10328))
+    mode.add_argument("mode", choices=("ppp",), help=m(10329))
     vm = commands.add_parser("vm", help=m(10010))
     vm_commands = vm.add_subparsers(dest="action", required=True)
     create = vm_commands.add_parser("create", help=m(10011))
@@ -178,6 +182,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         ):
             fail(m(10028, args.action))
         mutating = args.area == "network" and args.action in {"up", "down"}
+        mutating |= args.area == "isp"
         mutating |= args.area == "rootfs" and args.action == "build"
         mutating |= args.area == "vm" and args.action in {
             "create",
@@ -208,6 +213,15 @@ def main(argv: Sequence[str] | None = None) -> int:
                     args.interface,
                     None if args.action == "status" else args.action,
                 )
+            elif args.area == "isp":
+                ensure_managed_domain("isp")
+                root = VM_ROOTS.joinpath("isp")
+                check_subvolume(root)
+                target = instance_path(root, f"etc/systemd/system/isp-{args.mode}.target")
+                if not target.is_file():
+                    fail(m(10330, target))
+                command(["systemctl", "--root", str(root), "set-default", target.name])
+                info(m(10331, args.mode))
             elif args.area == "vm":
                 if args.action == "status":
                     names = (

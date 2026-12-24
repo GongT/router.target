@@ -87,6 +87,13 @@ cachedir={cache}
     progress(m(10072))
     mounted = mount_chroot_filesystems(root)
     try:
+        # FreeRADIUS package scriptlets must not change the host SELinux booleans.
+        selinux = root.joinpath("sys/fs/selinux")
+        if selinux.is_dir():
+            command(
+                ["mount", "-t", "tmpfs", "-o", "ro,nosuid,nodev,noexec", "tmpfs", str(selinux)]
+            )
+            mounted.append(selinux)
         command(
             [*base, "--use-host-config", "install", "fedora-release-container"],
             capture=True,
@@ -367,6 +374,24 @@ def configure_instance(root: Path, name: str, config: dict[str, Any]) -> None:
     network.mkdir(parents=True, exist_ok=True)
 
     if name == "isp":
+        for role in ("peer", "upstream"):
+            instance_path(root, f"etc/systemd/network/10-router-lab-{role}.link").write_text(
+                f"[Match]\nMACAddress={stable_mac(name, role)}\n\n"
+                f"[Link]\nName={role}\n",
+                encoding="utf-8",
+            )
+        instance_path(root, "etc/systemd/network/10-router-lab-isp-svc.netdev").write_text(
+            "[NetDev]\nName=isp-svc\nKind=dummy\n", encoding="utf-8",
+        )
+        instance_path(root, "etc/systemd/network/10-router-lab-isp-svc.network").write_text(
+            "[Match]\nName=isp-svc\n\n[Link]\nRequiredForOnline=no\n\n"
+            "[Network]\nAddress=198.18.0.1/32\nAddress=2001:db8:ffff::1/128\n"
+            "LinkLocalAddressing=no\n",
+            encoding="utf-8",
+        )
+        instance_path(root, "etc/systemd/network/10-router-lab-isp-ppp.network").write_text(
+            "[Match]\nName=isp-ppp*\n\n[Link]\nUnmanaged=yes\n", encoding="utf-8",
+        )
         instance_path(root, "etc/systemd/network/80-router-lab-peer.network").write_text(
             f"[Match]\nMACAddress={stable_mac(name, 'peer')}\n\n"
             "[Network]\nDHCP=no\nLinkLocalAddressing=yes\nIPv6AcceptRA=no\n",
@@ -425,6 +450,8 @@ def create_vm_root(name: str, config: dict[str, Any]) -> tuple[Path, bool]:
     command(["btrfs", "subvolume", "snapshot", str(BASE_ROOT), str(root)])
     try:
         configure_instance(root, name, config)
+        if name == "isp":
+            command(["systemctl", "--root", str(root), "set-default", "isp-ppp.target"])
     except Exception:
         delete_subvolume(root)
         raise

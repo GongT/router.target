@@ -25,6 +25,8 @@ Poetry 环境；修改主机网络、子卷或虚拟机需要 root 权限。
 并发布为 `base-root`。再次构建会保留并更新 DNF 层，只替换初始化快照，
 不会改变或删除已有虚拟机根目录。构建过程中临时绑定 `/dev`、`/proc` 和
 `/sys`；操作在私有 mount namespace 中执行，失败时会清理挂载。
+安装软件包时会临时遮蔽来宾视角中的 SELinux 控制文件，防止 FreeRADIUS
+安装脚本改变主机 SELinux 开关。
 
 DNF 安装使用主机 DNF5 配置和 `/var/cache/libdnf5`。发行版版本或架构变化、
 软件包清单删除条目时，构建会拒绝复用原 DNF 层；确认不再需要后由管理员
@@ -78,6 +80,9 @@ SSH 使用独立 VSOCK socket，不监听实验网卡。构建时生成共享客
 ./scripts/router-lab vm ssh client-1 -- systemctl status
 ./scripts/router-lab vm console client-1
 
+# 选择 ISP 下次启动的模式（不切换当前运行模式）
+sudo ./scripts/router-lab isp mode ppp
+
 # 模拟拔出并重新连接客户端网线
 ./scripts/router-lab network down client-1
 ./scripts/router-lab network status client-1
@@ -109,13 +114,33 @@ SSH 使用独立 VSOCK socket，不监听实验网卡。构建时生成共享客
 启动 `dev-router` 不会自动启动 `isp`。ISP 使用客户端的 CPU 和内存配置。
 
 路由器 WAN 和 ISP 的 `peer` 网卡连接隔离网络 `router-lab-peer`。
-ISP 的 networkd 在 `peer` 上配置 IPv4 和 IPv6 链路本地地址，不运行 DHCP。
+ISP 的 networkd 在 `peer` 上配置 IPv4 和 IPv6 链路本地地址。
 ISP 的 `upstream` 网卡桥接到 `config.yaml` 的 `upstream_bridge`
 （默认 `br-lan`），使用 DHCP 和 IPv6 RA，类似客户端 LAN。
 主机网桥必须已存在，且其网络须允许另一设备连接和获取地址。
 
-当前不配置 ISP 端的 DHCP 服务、转发或 NAT；路由器不能仅凭这些默认设置
-获得 WAN 地址或访问上游。需要时在 ISP 虚拟机内自行配置。
+新建 ISP 根目录时默认启用 `isp-ppp.target`。它依赖 `multi-user.target`，
+可在 ISP 内用 `sudo systemctl isolate isp-ppp.target` 立即切换；主机上的
+`router-lab isp mode ppp` 仅设置下次启动的默认 target。当前只有 `ppp`
+模式，切换默认模式需要 root 权限，不会改变正在运行的服务。
+
+此模式通过 `peer` 提供 PPPoE，公开测试账号为 `pppoe-user` /
+`pppoe-pass`（切勿用于不可信网络）。PPP 使用 IPv4 地址池
+`198.18.0.2-254`，DNS 和网关为 `198.18.0.1`。IPv6 使用文档地址，
+通过 DHCPv6-PD 分配 `2001:db8:0:1000::/60`，用于下游分配 /64；该池
+只有一个 /60，因此同一时间只支持一条需要 IPv6 的 PPP 会话。服务使用
+本机回环上的 FreeRADIUS 验证测试账号，不向上游监听 RADIUS。
+
+ISP DNS 将 `example.com` 和所有 `*.example.com` 解析到 ISP 的
+`198.18.0.1`、`2001:db8:ffff::1`，其他域名通过上游 DHCP 提供的 DNS
+解析。HTTP 80 端口返回请求的 Host，例如
+`curl http://hello.example.com/`；HTTPS 不受支持。IPv4 流量经 ISP 的
+`upstream` NAT 上网，能否连接取决于上游网络；文档 IPv6 前缀仅供实验，
+不转发到上游。以太网 `peer` 本身不提供 DHCP 或 RA。
+
+这些服务只允许来自 ISP PPP 接口的访问；上游与宿主网桥无法直接访问
+实验 DNS 和 HTTP 地址。目标停止时会移除 ISP VM 内的 NAT 规则并恢复
+该目标启动前的转发开关。账号、地址和 DNS 均仅适用于本地实验。
 
 ### 客户端
 客户端不支持 WAN。其 LAN 会被 networkd 自动管理。

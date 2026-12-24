@@ -835,3 +835,18 @@
 10326:
   en: "VM {} has an incompatible network definition; recreate it"
   zh: "虚拟机 {} 的网络定义不兼容；请重新创建"
+10327:
+  en: configure the ISP VM
+  zh: 配置 ISP 虚拟机
+10328:
+  en: choose the ISP mode for the next boot
+  zh: 选择 ISP 下次启动的模式
+10329:
+  en: ISP mode
+  zh: ISP 模式
+10330:
+  en: "ISP target not found: {}"
+  zh: "找不到 ISP target：{}"
+10331:
+  en: "ISP mode {} selected for the next boot."
+  zh: "已选择 ISP 下次启动的模式：{}。"

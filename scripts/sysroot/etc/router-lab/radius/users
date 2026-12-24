@@ -1,0 +1,2 @@
+# Public test-only credentials; never use on an untrusted network.
+pppoe-user Cleartext-Password := "pppoe-pass"

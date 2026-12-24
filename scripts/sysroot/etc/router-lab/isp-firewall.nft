@@ -1,0 +1,16 @@
+create table inet router_lab_isp {
+    chain input {
+        type filter hook input priority filter; policy accept;
+        iifname != "isp-ppp*" ip daddr 198.18.0.1 drop
+        iifname != "isp-ppp*" ip6 daddr 2001:db8:ffff::1 drop
+    }
+    chain forward {
+        type filter hook forward priority filter; policy accept;
+        iifname "isp-ppp*" oifname "upstream" meta nfproto ipv6 drop
+        iifname "upstream" oifname "isp-ppp*" meta nfproto ipv6 drop
+    }
+    chain postrouting {
+        type nat hook postrouting priority srcnat; policy accept;
+        iifname "isp-ppp*" oifname "upstream" meta nfproto ipv4 masquerade
+    }
+}

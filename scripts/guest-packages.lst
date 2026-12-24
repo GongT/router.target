@@ -28,3 +28,6 @@ rp-pppoe
 ppp
 dnsmasq
 dhcp-client
+accel-ppp
+systemd-resolved
+freeradius

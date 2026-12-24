@@ -1,0 +1,9 @@
+[Unit]
+Description=Router lab ISP DNS
+Requires=isp-network.service systemd-resolved.service
+After=isp-network.service systemd-resolved.service
+PartOf=isp-ppp.target
+
+[Service]
+ExecStart=/usr/sbin/dnsmasq --keep-in-foreground --conf-file=/etc/router-lab/isp-dns.conf
+Restart=on-failure

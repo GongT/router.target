@@ -1,0 +1,9 @@
+[Unit]
+Description=Router lab PPPoE and DHCPv6-PD server
+Requires=isp-network.service isp-radius.service
+After=isp-network.service isp-radius.service
+PartOf=isp-ppp.target
+
+[Service]
+ExecStart=/usr/bin/accel-pppd -c /etc/router-lab/isp-ppp.conf
+Restart=on-failure

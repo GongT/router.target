@@ -1,0 +1,7 @@
+[Unit]
+Description=Router lab PPPoE ISP
+Requires=multi-user.target
+After=multi-user.target
+Requires=isp-network.service isp-radius.service isp-pppoe.service isp-dns.service isp-echo.service
+After=isp-network.service isp-radius.service isp-pppoe.service isp-dns.service isp-echo.service
+AllowIsolate=yes
