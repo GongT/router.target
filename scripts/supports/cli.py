@@ -44,7 +44,7 @@ def configured_vm_targets() -> list[str]:
         return [
             "all",
             "isp",
-            "dev-router",
+            "router",
             "client-N (N is configured in scripts/config.yaml)",
         ]
 
@@ -63,7 +63,7 @@ def add_vm_target_argument(
     allow_removed 在帮助中说明删除操作允许已移除的客户端。
     """
     available = (
-        targets if allow_all else [target for target in targets if target != "all"]
+        targets if allow_all else [target for target in targets if target != "all" and target != "basic"]
     )
     help_text = m(10025, ", ".join(available))
     if allow_removed:
@@ -178,7 +178,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         if (
             args.area == "vm"
             and args.action in {"console", "ssh"}
-            and (args.target == "all")
+            and (args.target == "all" or args.target == "basic")
         ):
             fail(m(10028, args.action))
         mutating = args.area == "network" and args.action in {"up", "down"}
@@ -207,6 +207,8 @@ def main(argv: Sequence[str] | None = None) -> int:
                 names = target_names(args.target, config)
                 if args.target == "all":
                     names = [name for name in names if name != "isp"]
+                if args.target == "basic":
+                    names = ["router", "client-1"]
                 set_vm_links(
                     names,
                     config,
@@ -224,11 +226,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 info(m(10331, args.mode))
             elif args.area == "vm":
                 if args.action == "status":
-                    names = (
-                        vm_names(config)
-                        if args.target == "all"
-                        else target_names(args.target, config)
-                    )
+                    names = target_names(args.target, config)
                     vm_status(names)
                 elif args.action in {
                     "create",

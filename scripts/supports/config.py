@@ -140,7 +140,7 @@ def vm_names(config: dict[str, Any]) -> list[str]:
     """根据 config 中的客户端数量返回路由器和全部客户端名称。"""
     return [
         "isp",
-        "dev-router",
+        "router",
         *(f"client-{index}" for index in range(1, config["clients"] + 1)),
     ]
 
@@ -163,7 +163,7 @@ def validate_macs(config: dict[str, Any]) -> None:
     addresses = []
     for name in vm_names(config):
         roles = (
-            ["wan", "lan"] if name == "dev-router"
+            ["wan", "lan"] if name == "router"
             else ["peer", "upstream"] if name == "isp"
             else ["lan"]
         )
@@ -171,7 +171,14 @@ def validate_macs(config: dict[str, Any]) -> None:
     if len(addresses) != len(set(addresses)):
         fail(m(10139))
 
-
+def is_number(s):
+    try:
+        int(s)
+    except ValueError:  # Failed
+        return False
+    else:  # Succeeded
+        return True
+    
 def validate_vm_name(
     name: str, config: dict[str, Any], *, allow_removed: bool = False
 ) -> str:
@@ -179,8 +186,14 @@ def validate_vm_name(
 
     allow_removed 为真时也接受配置中已移除的客户端名称。
     """
+    if is_number(name):
+        name = f"client-{name}"
+    elif name == "r":
+        name = "router"
+
     if not VM_NAME_PATTERN.fullmatch(name):
         fail(m(10140, name))
+        
     if name not in vm_names(config):
         if allow_removed and name.startswith("client-"):
             return name
@@ -194,7 +207,10 @@ def target_names(
     """将 target 展开为虚拟机名称列表；config 和 allow_removed 控制允许的目标。"""
     if target == "all":
         return vm_names(config)
-    return [validate_vm_name(target, config, allow_removed=allow_removed)]
+    elif target == "basic":
+        return ["isp", "router", "client-1"]
+    else:
+        return [validate_vm_name(target, config, allow_removed=allow_removed)]
 
 
 def read_package_list() -> list[str]:
@@ -220,7 +236,7 @@ def shares_for_vm(name: str, config: dict[str, Any]) -> list[HostShare]:
         HostShare(config["dnf_cache_share"], "rlab-dnf-cache", "rw"),
         HostShare(config["dnf_repos_share"], "rlab-dnf-repos", "rw"),
     ]
-    if name == "dev-router":
+    if name == "router":
         shares.insert(0, HostShare(config["project_share"], "rlab-project", "ro"))
     return shares
 
@@ -230,9 +246,18 @@ def stable_mac(name: str, role: str) -> str:
     digest = hashlib.sha256(f"router-lab:{name}:{role}".encode()).digest()
     return "52:54:00:" + ":".join((f"{part:02x}" for part in digest[:3]))
 
+def network_index(name: str) -> int:
+    """根据虚拟机名称返回对应的网络索引。"""
+    if name == "router" or name == "isp":
+        raise ValueError(f"network_index only accept client-* names, got {name}")
+    index = int(name.split("-", 1)[1])
+    if index % 2 == 0:
+        return 2
+    return 1
+
 
 def vsock_cid(name: str) -> int:
-    if name == "dev-router":
+    if name == "router":
         return 10000
     if name == "isp":
         return 10513

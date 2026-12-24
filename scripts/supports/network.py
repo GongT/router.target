@@ -6,12 +6,12 @@ from pathlib import Path
 from typing import Any, Sequence
 
 from .common import fail, info, require_commands, require_root
-from .config import stable_mac, validate_vm_name
+from .config import network_index, stable_mac, validate_vm_name
 from .constants import MANAGED_NAMESPACE
 from .translation import m
 
 
-NETWORKS = {"router-lab-peer": "rl-peer", "router-lab-lan": "rl-lan"}
+NETWORKS = {"router-lab-peer": "rl-peer", "router-lab-lan1": "rl-lan1", "router-lab-lan2": "rl-lan2"}
 
 
 def network_xml(name: str, bridge: str) -> str:
@@ -90,10 +90,10 @@ def set_vm_links(
     for name in names:
         validate_vm_name(name, config)
         role = interface if interface is not None else (
-            "wan" if name == "dev-router" else "lan"
+            "wan" if name == "router" else "lan"
         )
         if name == "isp" or role not in {"lan", "wan"} or (
-            role == "wan" and name != "dev-router"
+            role == "wan" and name != "router"
         ):
             fail(m(10315, name, role))
         selected.append((name, role, stable_mac(name, role)))
@@ -118,7 +118,7 @@ def set_vm_links(
             domain = ET.fromstring(virsh("dumpxml", name).stdout)
         except ET.ParseError as error:
             fail(m(10229, name, error))
-        network = "router-lab-peer" if role == "wan" else "router-lab-lan"
+        network = "router-lab-peer" if role == "wan" else f"router-lab-lan{network_index(name)}"
         matches = [
             device for device in domain.findall("./devices/interface")
             if (address := device.find("mac")) is not None

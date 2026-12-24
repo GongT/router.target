@@ -152,7 +152,7 @@ def make_domain_xml(
     ET.SubElement(root, "uuid").text = str(uuid.uuid4())
     metadata = ET.SubElement(root, "metadata")
     ET.SubElement(metadata, f"{{{MANAGED_NAMESPACE}}}managed").text = "true"
-    role = "router" if name == "dev-router" else "client"
+    role = "router" if name == "router" else "client"
     memory_mib = config[f"{role}_memory_gib"] * 1024
     vcpu = configured_vcpus(name, config)
     ET.SubElement(root, "memory", {"unit": "MiB"}).text = str(memory_mib)
@@ -222,22 +222,26 @@ def make_domain_xml(
 
 
 def vm_interfaces(name: str, config: dict[str, Any]) -> list[tuple[str, str, str]]:
-    if name == "dev-router":
+    if name == "router":
         return [
             ("network", "router-lab-peer", stable_mac(name, "wan")),
-            ("network", "router-lab-lan", stable_mac(name, "lan")),
+            ("network", "router-lab-lan1", stable_mac(name, "lan1")),
+            ("network", "router-lab-lan2", stable_mac(name, "lan2")),
         ]
-    if name == "isp":
+    elif name == "isp":
         return [
             ("network", "router-lab-peer", stable_mac(name, "peer")),
             ("bridge", config["upstream_bridge"], stable_mac(name, "upstream")),
         ]
-    return [("network", "router-lab-lan", stable_mac(name, "lan"))]
+    else:
+        return [
+            ("network", f"router-lab-lan{network_index(name)}", stable_mac(name, "lan")),
+        ]
 
 
 def configured_vcpus(name: str, config: dict[str, Any]) -> int:
     """根据 config 返回 name 的 vCPU 数；路由器配置为 auto 时使用主机 CPU 的一半。"""
-    value = config["router_vcpus"] if name == "dev-router" else config["client_vcpus"]
+    value = config["router_vcpus"] if name == "router" else config["client_vcpus"]
     if value == "auto":
         return max(1, (os.cpu_count() or 1) // 2)
     return value
@@ -361,7 +365,7 @@ def vm_create(name: str, config: dict[str, Any]) -> None:
     prepare_storage_directories()
     vm_root, created = create_vm_root(name, config)
     vcpu = configured_vcpus(name, config)
-    role = "router" if name == "dev-router" else "client"
+    role = "router" if name == "router" else "client"
     memory_gib = config[f"{role}_memory_gib"]
     xml_path = DEVELOPMENT.joinpath(f".{name}.xml")
     try:
@@ -408,7 +412,7 @@ def start_vms(names: Sequence[str], config: dict[str, Any]) -> None:
         (
             (
                 config["router_memory_gib"]
-                if name == "dev-router"
+                if name == "router"
                 else config["client_memory_gib"]
             )
             for name, state in states.items()

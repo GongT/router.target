@@ -403,7 +403,24 @@ def configure_instance(root: Path, name: str, config: dict[str, Any]) -> None:
             "[DHCPv4]\nUseDNS=yes\nRouteMetric=100\n",
             encoding="utf-8",
         )
-    elif name != "dev-router":
+    elif name == "router":
+            # 给 router 配置 WAN 和 LAN 接口的 systemd 链接文件（命名）
+            instance_path(root, f"etc/systemd/network/10-router-lab-wan.link").write_text(
+                f"[Match]\nMACAddress={stable_mac(name, 'wan')}\n\n"
+                f"[Link]\nName=wan\n",
+                encoding="utf-8",
+            )
+            instance_path(root, f"etc/systemd/network/10-router-lab-lan1.link").write_text(
+                f"[Match]\nMACAddress={stable_mac(name, 'lan1')}\n\n"
+                f"[Link]\nName=lan1\n",
+                encoding="utf-8",
+            )
+            instance_path(root, f"etc/systemd/network/10-router-lab-lan2.link").write_text(
+                f"[Match]\nMACAddress={stable_mac(name, 'lan2')}\n\n"
+                f"[Link]\nName=lan2\n",
+                encoding="utf-8",
+            )
+    else:
         instance_path(root, "etc/systemd/network/80-router-lab-client.network").write_text(
             f"[Match]\nMACAddress={stable_mac(name, 'lan')}\n\n[Network]\nDHCP=yes\n"
             f"IPv6AcceptRA=yes\n\n[DHCPv4]\nUseDNS=yes\nRouteMetric=100\n",

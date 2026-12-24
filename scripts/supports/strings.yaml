@@ -782,8 +782,8 @@
   en: "SSH session terminated with return code {}"
   zh: "SSH 会话以返回码 {} 结束"
 10309:
-  en: "VM interface: defaults to WAN for dev-router and LAN for clients"
-  zh: "虚拟机网卡：dev-router 默认 WAN，客户端默认 LAN"
+  en: "VM interface: defaults to WAN for router and LAN for clients"
+  zh: "虚拟机网卡：router 默认 WAN，客户端默认 LAN"
 10310:
   en: manage host bridges and DHCP
   zh: 管理主机网桥和 DHCP

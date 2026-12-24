@@ -16,6 +16,6 @@ RUN_DIR = Path("/run/router-lab")
 LOGIN_USER = "routerlab"
 PRIVATE_MOUNT_NAMESPACE_ENV = "ROUTER_LAB_PRIVATE_MOUNT_NS"
 MANAGED_NAMESPACE = "urn:router-lab:v1"
-VM_NAME_PATTERN = re.compile(r"(?:dev-router|isp|client-[1-9][0-9]*)\Z")
+VM_NAME_PATTERN = re.compile(r"(?:router|isp|client-[1-9][0-9]*)\Z")
 # 项目根目录，其中会有.git
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent

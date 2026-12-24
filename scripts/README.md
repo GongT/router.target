@@ -1,7 +1,7 @@
 # 虚拟机开发环境
 
 [`router-lab`](./router-lab) 管理本地 libvirt/KVM 实验环境：一个
-`isp`、`dev-router`、多个 `client-N` 和隔离网络。Python 入口使用项目的
+`isp`、`router`、多个 `client-N` 和隔离网络。Python 入口使用项目的
 Poetry 环境；修改主机网络、子卷或虚拟机需要 root 权限。
 
 ## 根文件系统
@@ -49,7 +49,7 @@ systemd-networkd 配置和所需的挂载配置，或控制其中 systemd 单元
 
 所有虚拟机通过 virtiofs 读写挂载 [`config.yaml`](./config.yaml) 中的
 `dnf_cache_share` 和 `dnf_repos_share`；创建时会生成并启用相应的 systemd
-`.mount` 单元。只有 `dev-router` 额外挂载 `project_share`，libvirt 和来宾
+`.mount` 单元。只有 `router` 额外挂载 `project_share`，libvirt 和来宾
 均以只读方式挂载。来宾挂载路径与主机相同，每台 VM 都要求
 `shared_memory: true`。共享目录必须存在，且宿主权限允许相应访问；多台
 虚拟机共享 DNF 缓存和仓库数据，须避免并发操作产生冲突。三个共享路径
@@ -75,7 +75,7 @@ SSH 使用独立 VSOCK socket，不监听实验网卡。构建时生成共享客
 ./scripts/router-lab vm status
 
 # 登录虚拟机
-./scripts/router-lab vm ssh dev-router
+./scripts/router-lab vm ssh router
 ./scripts/router-lab vm ssh isp
 ./scripts/router-lab vm ssh client-1 -- systemctl status
 ./scripts/router-lab vm console client-1
@@ -88,7 +88,7 @@ sudo ./scripts/router-lab isp mode ppp
 ./scripts/router-lab network status client-1
 ./scripts/router-lab network up client-1
 ## 也可以指定路由器 LAN；默认操作其 WAN；此功能基本不需要使用
-./scripts/router-lab network down dev-router --interface lan
+./scripts/router-lab network down router --interface lan
 ```
 
 `vm create` 会准备隔离网络；对已存在的定义不会覆盖。`vm delete NAME`
@@ -108,10 +108,10 @@ sudo ./scripts/router-lab isp mode ppp
 
 管理连接使用 VSOCK，不影响任何以太网连接。
 
-### ISP 和 dev-router
+### ISP 和 router
 
 `isp` 与其他虚拟机一样通过 `vm create/start/stop` 管理，`all` 包含它；
-启动 `dev-router` 不会自动启动 `isp`。ISP 使用客户端的 CPU 和内存配置。
+启动 `router` 不会自动启动 `isp`。ISP 使用客户端的 CPU 和内存配置。
 
 路由器 WAN 和 ISP 的 `peer` 网卡连接隔离网络 `router-lab-peer`。
 ISP 的 networkd 在 `peer` 上配置 IPv4 和 IPv6 链路本地地址。
@@ -147,7 +147,7 @@ ISP DNS 将 `example.com` 和所有 `*.example.com` 解析到 ISP 的
 
 ### 隔离网络
 用于模拟路由器的多个背板端口，连接路由器的 LAN 和客户端的唯一网卡。
-`router-lab-lan` 和 `router-lab-peer` 是 libvirt 隔离网络，不配置主机 IP、
+`router-lab-lan1`、`router-lab-lan2` 和 `router-lab-peer` 是 libvirt 隔离网络，不配置主机 IP、
 DHCP 或外部转发；libvirt 会创建并管理对应的主机网桥。主机网络管理器或
 其他主机配置仍可能给网桥配置地址或访问它们，应避免对实验网桥进行额外配置。
 工具在创建和启动 VM 时定义并启动网络，不自动删除其持久定义。
@@ -155,8 +155,8 @@ DHCP 或外部转发；libvirt 会创建并管理对应的主机网桥。主机�
 
 ### 工具
 `network down/up TARGET` 分别模拟拔出/连接指定 VM 的网线，
-`network status [TARGET]` 查询实时链路状态。默认选择 `dev-router` 的 WAN
-和客户端的 LAN，也可用 `--interface lan` 选择 `dev-router` 的 LAN。
+`network status [TARGET]` 查询实时链路状态。默认选择 `router` 的 WAN
+和客户端的 LAN，也可用 `--interface lan` 选择 `router` 的 LAN。
 TARGET 可为 `all`；省略状态查询目标时默认查询全部。ISP 的两个接口不受
 这些命令控制，`all` 不包含 ISP。
 状态查询会显示尚未定义或未启动的 VM。
