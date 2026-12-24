@@ -9,6 +9,7 @@ from . import logger
 
 type Env = dict[str, str]
 
+
 def _run(cmds: Iterable[str], **kwargs):
     env = os.environ.copy()
     addenv = kwargs.pop("addenv", None)
@@ -23,31 +24,48 @@ def _run(cmds: Iterable[str], **kwargs):
         logger.die(f"process start failed. error: {e}")
 
 
-def execute_mute(*cmds: str, cwd: str | Path = os.getcwd(), ignore=False, addenv:Env|None=None):
+def execute_mute(
+    *cmds: str, cwd: str | Path = os.getcwd(), ignore=False, addenv: Env | None = None
+):
     execute_output_error(*cmds, cwd=cwd, ignore=ignore, join=True, addenv=addenv)
 
 
-def execute_passthru(*cmds: str, cwd: str | Path = os.getcwd(), ignore=False, addenv:Env|None=None):
+def execute_passthru(
+    *cmds: str, cwd: str | Path = os.getcwd(), ignore=False, addenv: Env | None = None
+):
     logger.dim(f"$ {' ' .join(cmds)}")
-    result = _run(cmds, stdout=sys.stdout, stderr=sys.stderr, text=True, cwd=cwd, addenv=addenv)
+    result = _run(
+        cmds, stdout=sys.stdout, stderr=sys.stderr, text=True, cwd=cwd, addenv=addenv
+    )
 
     if result.returncode != 0 and not ignore:
         logger.warning(f"the command is: {' ' .join(cmds)}")
         logger.die(f"command failed with return code: {result.returncode}")
 
 
-def execute_output(*cmds: str, cwd: str | Path = os.getcwd(), ignore=False, addenv:Env|None=None):
+def execute_output(
+    *cmds: str, cwd: str | Path = os.getcwd(), ignore=False, addenv: Env | None = None
+):
     return execute_output_error(*cmds, cwd=cwd, ignore=ignore, addenv=addenv)[0]
 
 
 def execute_output_error(
-    *cmds: str, cwd: str | Path = os.getcwd(), ignore=False, join=False, addenv:Env|None=None
+    *cmds: str,
+    cwd: str | Path = os.getcwd(),
+    ignore=False,
+    join=False,
+    addenv: Env | None = None,
 ):
     logger.dim(f"$ {' ' .join(cmds)}")
     stderr_option = subprocess.STDOUT if join else subprocess.PIPE
 
     result = _run(
-        cmds, stdout=subprocess.PIPE, stderr=stderr_option, text=True, cwd=cwd, addenv=addenv
+        cmds,
+        stdout=subprocess.PIPE,
+        stderr=stderr_option,
+        text=True,
+        cwd=cwd,
+        addenv=addenv,
     )
 
     if result.returncode != 0 and not ignore:
@@ -59,7 +77,7 @@ def execute_output_error(
     return (result.stdout.strip(), result.stderr.strip() if not join else "")
 
 
-def execute_json(*cmds: str, cwd: str | Path = os.getcwd(), addenv:Env|None=None):
+def execute_json(*cmds: str, cwd: str | Path = os.getcwd(), addenv: Env | None = None):
     text = execute_output(*cmds, cwd=cwd, addenv=addenv)
 
     try:
@@ -71,7 +89,12 @@ def execute_json(*cmds: str, cwd: str | Path = os.getcwd(), addenv:Env|None=None
         logger.die(f"command output is not valid JSON")
 
 
-def execute_result(*cmds: str, mute: bool = False, cwd: str | Path = os.getcwd(), addenv:Env|None=None):
+def execute_result(
+    *cmds: str,
+    mute: bool = False,
+    cwd: str | Path = os.getcwd(),
+    addenv: Env | None = None,
+):
     stream = subprocess.DEVNULL if mute else sys.stderr
     result = _run(cmds, stdout=stream, stderr=stream, text=True, cwd=cwd, addenv=addenv)
     return result.returncode == 0

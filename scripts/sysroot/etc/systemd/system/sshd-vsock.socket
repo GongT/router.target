@@ -1,0 +1,9 @@
+[Unit]
+Description=OpenSSH Server VSOCK Socket for router lab
+
+[Socket]
+ListenStream=vsock::22
+Accept=yes
+
+[Install]
+WantedBy=sockets.target

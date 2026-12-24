@@ -1,7 +1,7 @@
 from os import path
 from pathlib import Path
 
-import commentjson as json
+import pyjson5 as json
 
 from router.target import dump_json, logger, proxy, write_file_if_changed
 

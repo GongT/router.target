@@ -1,7 +1,7 @@
 SRC_URL = "https://data.iana.org/TLD/tlds-alpha-by-domain.txt"
+from ..._internal import logger
 from ..._internal.constants import CACHE_ROOT
 from ..._internal.http_client import download_file
-from ..._internal import logger
 
 
 def tlds():

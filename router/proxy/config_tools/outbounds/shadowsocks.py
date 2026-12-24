@@ -2,10 +2,9 @@ import json
 import urllib.parse
 from typing import Any, TypedDict
 
-from ....target import dump_json, logger
 from ..data_types.basic import UDPOverTCP
 from ..data_types.outbound import Outbound
-from ..functions import array_dict_pop, base64_decode, is_dict_empty
+from ..functions import base64_decode
 
 
 class ShadowsocksOutbound(Outbound):
@@ -49,15 +48,15 @@ class ShadowsocksOutbound(Outbound):
             url = base64_decode(url[:atidx])
             method, password = url.split(":", 2)
 
-        if '/' in port_and_path:
+        if "/" in port_and_path:
             port, pathname = port_and_path.split("/", 2)
         else:
             port = port_and_path
-            pathname = ''
+            pathname = ""
 
         # query string
-        query = ''
-        if '?' in pathname:
+        query = ""
+        if "?" in pathname:
             pathname, query = pathname.split("?", 2)
 
         self.options["server"] = addr

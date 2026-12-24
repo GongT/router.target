@@ -10,6 +10,7 @@ from . import logger as _logger
 relative_dir = Path(__file__).parent
 user_agent = "router.target/acme(https://github.com/gongt/router.target)"
 
+
 def set_working_directory(path: str | Path) -> None:
     global relative_dir
     relative_dir = Path(relative_dir, path).absolute()

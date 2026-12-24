@@ -1,0 +1,11 @@
+clients: 5
+router_vcpus: auto # 自动使用主机 CPU 数的一半，至少 1；也可指定整数
+router_memory_gib: 4 # 内存，单位 GiB
+client_vcpus: 2
+client_memory_gib: 1 # 内存，单位 GiB
+shared_memory: true # virtiofs 必须启用共享内存
+project_share: /data/DevelopmentRoot # 仅路由器可读
+dnf_cache_share: /var/cache/libdnf5 # 所有可读写
+dnf_repos_share: /var/lib/dnf/repos # 所有可读写
+upstream_bridge: br-lan # ISP 上游连接的主机网桥
+shutdown_timeout: 120

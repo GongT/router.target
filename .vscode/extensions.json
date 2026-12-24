@@ -1,0 +1,10 @@
+{
+	"recommendations": [
+		"detachhead.basedpyright",
+		"ms-python.black-formatter",
+		"tamasfe.even-better-toml",
+		"ms-python.python",
+		"hangxingliu.vscode-systemd-support",
+		"ombratteng.nftables"
+	]
+}

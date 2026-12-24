@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+PROJECT_ROOT="$(cd -- "$SCRIPT_DIR/.." && pwd)"
+cd "$PROJECT_ROOT"
+if [[ "$EUID" -eq 0 && -n "${SUDO_USER:-}" && "$SUDO_USER" != root ]]; then
+    if ! PROJECT_PYTHON="$(runuser -u "$SUDO_USER" -- bash -lc 'cd "$1" && poetry env info --executable' bash "$PROJECT_ROOT")"; then
+        printf "router-lab: could not locate the invoking user's Poetry environment\n" >&2
+        exit 1
+    fi
+    if [[ ! -x "$PROJECT_PYTHON" ]]; then
+        printf 'router-lab: project Python is not executable: %s\n' "$PROJECT_PYTHON" >&2
+        exit 1
+    fi
+    exec "$PROJECT_PYTHON" "$SCRIPT_DIR/lab.py" "$@"
+fi
+exec poetry run python "$SCRIPT_DIR/lab.py" "$@"

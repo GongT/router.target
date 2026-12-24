@@ -9,7 +9,7 @@ __pycache__
 /*.nft
 .outputs
 poetry.lock
-
+.development
 
 
 /cockpit-extension

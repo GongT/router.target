@@ -93,6 +93,7 @@ def install_file(src: Path, dst: Path):
     dst.parent.mkdir(parents=True, exist_ok=True)
     write_if_change(dst, src.read_text())
 
+
 def install_directory(src: Path, dst: Path):
     """
     recursive copy directory, ignore exists files

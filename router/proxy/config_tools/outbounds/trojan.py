@@ -47,7 +47,7 @@ class TrojanOutbound(Outbound):
         if insecure is not None:
             self.tls["insecure"] = bool(int(insecure))
 
-        udp = array_dict_pop(qs, "udp")
+        array_dict_pop(qs, "udp")
         # if udp is not None:
         #     self.options["udp"] = bool(udp)
 
@@ -65,7 +65,9 @@ class TrojanOutbound(Outbound):
 
         if not is_dict_empty(qs):
             dic = {k: v[0] for k, v in qs.items()}
-            logger.warning(f"未知 {self.TYPE} 字段: {dump_json(dic, None)} | URL: {url}")
+            logger.warning(
+                f"未知 {self.TYPE} 字段: {dump_json(dic, None)} | URL: {url}"
+            )
 
     @property
     def domains(self):

@@ -27,7 +27,6 @@ class KeyValueConfig:
     def __init__(self, filename: Path | str):
         self.filepath = Path(filename)
         self.config = {}
-        
 
         self.allow_space_around_equals = False
         self.using_section_format = False

@@ -2,7 +2,7 @@ import base64
 from os import path
 from pathlib import Path
 
-import commentjson as json
+import pyjson5 as json
 
 from .._internal.constants import ROUTER_DATA_PATH
 from ..target import DIST_ROOT, logger, read_filtered_file
@@ -58,6 +58,7 @@ def block_by_tag(name: str) -> bool:
         "Traffic:",
         "Expire:",
     ]
+    blnames = []
     for bln in blnames:
         if bln in name:
             return True
@@ -134,16 +135,18 @@ def outbounds_domains(outbounds: list[Outbound]) -> list[str]:
 
 def collect_outbound_domains(config) -> list[str]:
     results = set()
-    special_types = ['direct', 'selector', 'urltest']
-    for item in config['outbounds']:
-        if item['type'] in special_types: continue
-        tag = item.get('tag', '*missing tag*')
-        server = item.get('server', None)
+    special_types = ["direct", "selector", "urltest"]
+    for item in config["outbounds"]:
+        if item["type"] in special_types:
+            continue
+        tag = item.get("tag", "*missing tag*")
+        server = item.get("server", None)
         if server is None:
             logger.warn(f"outbound [{tag}] missing server field.")
 
         results.add(server)
     return sorted(list(results))
+
 
 def load_config_template(file: Path | str):
     if isinstance(file, str):

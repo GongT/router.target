@@ -18,7 +18,7 @@ def parse_domain_list(file: Path):
     content = file.read_text()
     for line in content.splitlines():
         line = line.strip()
-        if not line:
+        if not line or line[0] == '#':
             continue
         try:
             line = idna.decode(line)

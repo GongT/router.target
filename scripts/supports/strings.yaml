@@ -1,0 +1,837 @@
+10000:
+  en: Build and operate the local router.target libvirt development environment.
+  zh: 构建并操作本地 router.target 虚拟机开发环境。
+10001:
+  en: build and inspect the shared Btrfs root filesystem
+  zh: 构建和查看共享 Btrfs 根文件系统
+10002:
+  en: update the DNF layer and build the read-only base snapshot
+  zh: 更新 DNF 层并构建只读基础快照
+10005:
+  en: show root subvolume status
+  zh: 显示根子卷状态
+10006:
+  en: manage VM network links
+  zh: 管理虚拟机网卡链路
+10007:
+  en: connect a VM network cable
+  zh: 连接虚拟机网线
+10008:
+  en: disconnect a VM network cable
+  zh: 拔出虚拟机网线
+10009:
+  en: show VM network cable state
+  zh: 显示虚拟机网线状态
+10010:
+  en: manage virtual machines
+  zh: 管理虚拟机
+10011:
+  en: define one VM or all configured VMs
+  zh: 创建一台虚拟机或全部已配置虚拟机
+10012:
+  en: undefine a stopped VM; its persistent root is kept by default
+  zh: 取消已停止虚拟机的定义；默认保留持久根目录
+10013:
+  en: also permanently delete its root filesystem
+  zh: 同时永久删除根文件系统
+10014:
+  en: confirm permanent data deletion
+  zh: 确认永久删除数据
+10015:
+  en: start one VM or all configured VMs
+  zh: 启动一台虚拟机或全部已配置虚拟机
+10016:
+  en: gracefully stop one VM or all configured VMs
+  zh: 正常关闭一台虚拟机或全部已配置虚拟机
+10017:
+  en: show VM states
+  zh: 显示虚拟机状态
+10018:
+  en: connect to a running VM serial console
+  zh: 连接到运行中虚拟机的串口控制台
+10019:
+  en: SSH to a running VM over VSOCK
+  zh: 通过 VSOCK SSH 连接运行中的虚拟机
+10020:
+  en: explicitly enable or disable simulated IPv4 WAN routing
+  zh: 显式启用或禁用模拟 IPv4 WAN 路由
+10021:
+  en: enable IPv4 forwarding/NAT to the configured WAN interface
+  zh: 启用到已配置 WAN 接口的 IPv4 转发和 NAT
+10022:
+  en: override config.yaml wan_interface
+  zh: 覆盖 config.yaml 中的 wan_interface
+10023:
+  en: remove router-lab firewall rules and restore forwarding
+  zh: 移除 router-lab 防火墙规则并恢复转发设置
+10024:
+  en: show simulated WAN state
+  zh: 显示模拟 WAN 状态
+10025:
+  en: 'Valid targets: {}.'
+  zh: 有效目标：{}。
+10026:
+  en: ' Existing client-N names outside config.yaml are also accepted for deletion.'
+  zh: ' 删除操作也接受 config.yaml 外已有的 client-N 名称。'
+10027:
+  en: ' Defaults to all.'
+  zh: ' 默认为全部。'
+10028:
+  en: vm {} requires one named VM
+  zh: vm {} 需要指定虚拟机名称
+10029:
+  en: --delete-data requires the explicit --yes confirmation
+  zh: --delete-data 需要明确使用 --yes 确认
+10030:
+  en: '[{}/{}] Creating {}...'
+  zh: '[{}/{}] 正在创建 {}……'
+10031:
+  en: '[{}/{}] Deleting {}...'
+  zh: '[{}/{}] 正在删除 {}……'
+10032:
+  en: '[{}/{}] Stopping {}...'
+  zh: '[{}/{}] 正在关闭 {}……'
+10033:
+  en: '{}: {}'
+  zh: '{}：{}'
+10034:
+  en: 'one or more VMs could not be stopped: {}'
+  zh: 一个或多个虚拟机无法关闭：{}
+10036:
+  en: path to the SSH private key
+  zh: SSH 私钥路径
+10037:
+  en: recreate stopped VM definitions while retaining persistent data
+  zh: 重新创建已停止的虚拟机定义，保留持久数据
+10038:
+  en: '{} is not defined; no files were removed.'
+  zh: '{} 未定义，未删除任何文件。'
+10039:
+  en: gracefully stop a running VM before deleting its definition
+  zh: 删除定义前正常关闭运行中的虚拟机
+10040:
+  en: prepare the environment, e.g., set ACLs, create necessary directories
+  zh: 准备环境，例如设置ACL、创建必要目录等
+10041:
+  en: Updating filesystem permissions...
+  zh: 正在更新文件系统权限……
+10042:
+  en: All environment prepared successfully.
+  zh: 环境准备完成。
+10043:
+  en: 'Starting DHCP-only dnsmasq on dev-peer; existing host DHCP services are untouched...'
+  zh: 正在 dev-peer 上启动仅提供 DHCP 的 dnsmasq；不会更改主机已有的 DHCP 服务……
+10044:
+  en: Checking router-lab bridge ownership and subnet conflicts...
+  zh: 正在检查 router-lab 网桥所有权和子网冲突……
+10045:
+  en: Creating or validating router-lab bridges...
+  zh: 正在创建或验证 router-lab 网桥……
+10046:
+  en: Applying router-lab nftables rules...
+  zh: 正在应用 router-lab nftables 规则……
+10047:
+  en: Stopping router-lab DHCP and removing owned nftables/bridge resources...
+  zh: 正在停止 router-lab DHCP 并移除由其管理的 nftables 和网桥资源……
+10048:
+  en: '{}: checking host resources, shares, and SSH keys...'
+  zh: '{}：正在检查主机资源、共享目录和 SSH 密钥……'
+10049:
+  en: '{}: ensuring isolated libvirt networks...'
+  zh: '{}：正在准备 libvirt 隔离网络……'
+10050:
+  en: '{}: preparing the persistent root subvolume...'
+  zh: '{}：正在准备持久根子卷……'
+10051:
+  en: '{}: defining the libvirt domain...'
+  zh: '{}：正在创建 libvirt 域定义……'
+10052:
+  en: Checking VM definitions, available memory, storage, and shares...
+  zh: 正在检查虚拟机定义、可用内存、存储和共享目录……
+10053:
+  en: Ensuring isolated libvirt networks...
+  zh: 正在准备 libvirt 隔离网络……
+10054:
+  en: '{}: preparing the running host kernel and root filesystem...'
+  zh: '{}：正在准备主机正在运行的内核和根文件系统……'
+10055:
+  en: '{}: starting the libvirt domain...'
+  zh: '{}：正在启动 libvirt 域……'
+10056:
+  en: '{}: requesting graceful shutdown and waiting for the guest...'
+  zh: '{}：正在请求正常关机并等待虚拟机退出……'
+10057:
+  en: '{}: checking domain state and deletion options...'
+  zh: '{}：正在检查域状态和删除选项……'
+10058:
+  en: '{}: removing the domain definition and instance state...'
+  zh: '{}：正在删除域定义和实例状态……'
+10059:
+  en: '{}: deleting the persistent root subvolume...'
+  zh: '{}：正在删除持久根子卷……'
+10060:
+  en: Installed required packages in the guest environment.
+  zh: 已在来宾环境中安装所需软件包。
+10069:
+  en: 'remote command and arguments; optionally separate them with --'
+  zh: '远程命令及参数；可用 -- 分隔'
+10070:
+  en: Verbose mode.
+  zh: 启用详细模式。
+10071:
+  en: Base filesystem created in the guest environment.
+  zh: 已在来宾环境中创建基础文件系统。
+10072:
+  en: Installing packages into the persistent DNF cache...
+  zh: 正在向持久 DNF 缓存安装软件包……
+10100:
+  en: "required command not found: {}"
+  zh: "找不到必需的命令：{}"
+10101:
+  en: "command failed ({}): {}{}"
+  zh: "命令执行失败（{}）：{}{}"
+10102:
+  en: "missing required host commands: {}"
+  zh: "缺少必需的主机命令：{}"
+10103:
+  en: "run this operation as root (for example: sudo scripts/router-lab ...)"
+  zh: "请以 root 运行此操作（例如：sudo scripts/router-lab ...）"
+10104:
+  en: "required command not found: unshare"
+  zh: "找不到必需的命令：unshare"
+10105:
+  en: "cannot enter a private mount namespace: {}"
+  zh: "无法进入私有挂载命名空间：{}"
+10106:
+  en: "failed to re-execute rootfs build in a private mount namespace"
+  zh: "无法在私有挂载命名空间中重新执行 rootfs build"
+10107:
+  en: "refusing to use a symlink as runtime state directory: {}"
+  zh: "拒绝将符号链接用作运行时状态目录：{}"
+10108:
+  en: "another router-lab operation is in progress"
+  zh: "另一个 router-lab 操作正在进行"
+10109:
+  en: "cannot read state file {}: {}"
+  zh: "无法读取状态文件 {}：{}"
+10110:
+  en: "invalid state file: {}"
+  zh: "状态文件无效：{}"
+10111:
+  en: "refusing to inspect a symlink mountpoint: {}"
+  zh: "拒绝检查作为符号链接的挂载点：{}"
+10112:
+  en: "cannot inspect mounted filesystems: {}"
+  zh: "无法检查已挂载的文件系统：{}"
+10113:
+  en: "libvirt qemu group does not exist: {}"
+  zh: "libvirt qemu 组不存在：{}"
+10114:
+  en: "refusing to use a symlink as the development directory: {}"
+  zh: "拒绝将符号链接用作开发目录：{}"
+10115:
+  en: "refusing to use a symlink as storage directory: {}"
+  zh: "拒绝将符号链接用作存储目录：{}"
+10116:
+  en: "libvirt QEMU user ID does not exist: {}"
+  zh: "libvirt QEMU 用户 ID 不存在：{}"
+10117:
+  en: "libvirt QEMU group ID does not exist: {}"
+  zh: "libvirt QEMU 组 ID 不存在：{}"
+10118:
+  en: "libvirt user {} cannot {} {}; check permissions and SELinux policy"
+  zh: "libvirt 用户 {} 无法{} {}；请检查权限和 SELinux 策略"
+10119:
+  en: "cannot read configuration {}: {}"
+  zh: "无法读取配置 {}：{}"
+10120:
+  en: "invalid config.yaml syntax at line {}"
+  zh: "config.yaml 第 {} 行语法无效"
+10121:
+  en: "unknown configuration key on line {}: {}"
+  zh: "config.yaml 第 {} 行的配置键未知：{}"
+10122:
+  en: "invalid value for {} on line {}: {}"
+  zh: "config.yaml 中 {} 在第 {} 行的值无效：{}"
+10123:
+  en: "config.yaml clients must be between 1 and 512"
+  zh: "config.yaml 的 clients 必须在 1 至 512 之间"
+10124:
+  en: "router_vcpus must be auto or between 1 and 1024"
+  zh: "router_vcpus 必须为 auto 或 1 至 1024 之间的整数"
+10125:
+  en: "client_vcpus must be between 1 and 1024"
+  zh: "client_vcpus 必须在 1 至 1024 之间"
+10126:
+  en: "{} must be between 1 and 4096"
+  zh: "{} 必须在 1 至 4096 之间"
+10127:
+  en: "wan_interface must be a valid Linux interface name"
+  zh: "wan_interface 必须是有效的 Linux 接口名称"
+10128:
+  en: "shutdown_timeout must be positive"
+  zh: "shutdown_timeout 必须为正数"
+10129:
+  en: "{} must be a normalized absolute path without control characters"
+  zh: "{} 必须是不含控制字符的规范绝对路径"
+10130:
+  en: "{} must not resolve to / or /data"
+  zh: "{} 不能解析为 / 或 /data"
+10131:
+  en: "shared directories must be distinct"
+  zh: "共享目录必须互不相同"
+10132:
+  en: "invalid network in config.yaml: {}"
+  zh: "config.yaml 中的网络无效：{}"
+10133:
+  en: "wan_subnet must be IPv4"
+  zh: "wan_subnet 必须是 IPv4 网络"
+10137:
+  en: "wan_subnet is too small for the WAN bridge"
+  zh: "wan_subnet 对 WAN 网桥来说太小"
+10138:
+  en: "project_share must contains the repository root"
+  zh: "project_share 必须包含仓库根目录"
+10139:
+  en: "generated virtual NIC MAC addresses collide; adjust the configured VM count"
+  zh: "生成的虚拟网卡 MAC 地址冲突；请调整配置的虚拟机数量"
+10140:
+  en: "invalid virtual machine name: {}"
+  zh: "虚拟机名称无效：{}"
+10141:
+  en: "{} is not in the configured virtual machine set"
+  zh: "{} 不在配置的虚拟机集合中"
+10142:
+  en: "cannot read package list {}: {}"
+  zh: "无法读取软件包清单 {}：{}"
+10143:
+  en: "invalid package name in guest-packages.lst:{}: {}"
+  zh: "guest-packages.lst 第 {} 行的软件包名称无效：{}"
+10145:
+  en: "refusing to use a symlink for SSH client state: {}"
+  zh: "拒绝将符号链接用于 SSH 客户端状态：{}"
+10146:
+  en: "cannot find invoking user for SSH client state: {}"
+  zh: "找不到 SSH 客户端状态的调用用户：{}"
+10147:
+  en: "SSH client state is not a directory: {}"
+  zh: "SSH 客户端状态不是目录：{}"
+10148:
+  en: "SSH client state directory must not be accessible to others: {}"
+  zh: "SSH 客户端状态目录不能允许其他用户访问：{}"
+10149:
+  en: "a guest SSH host key cannot be used as the SSH client identity"
+  zh: "不能将来宾 SSH 主机密钥用作 SSH 客户端身份密钥"
+10150:
+  en: "refusing to use symlinks for the default SSH client key pair"
+  zh: "拒绝将符号链接用作默认 SSH 客户端密钥对"
+10151:
+  en: "incomplete SSH client key pair: {} and {}"
+  zh: "SSH 客户端密钥对不完整：{} 和 {}"
+10152:
+  en: "SSH client key is missing: {}; run rootfs build first"
+  zh: "缺少 SSH 客户端密钥：{}；请先运行 rootfs build"
+10153:
+  en: "SSH client private key is missing: {}"
+  zh: "缺少 SSH 客户端私钥：{}"
+10154:
+  en: "SSH client public key is missing: {}"
+  zh: "缺少 SSH 客户端公钥：{}"
+10155:
+  en: "cannot read SSH client public key {}: {}"
+  zh: "无法读取 SSH 客户端公钥 {}：{}"
+10156:
+  en: "the SSH client public key must use the Ed25519 format"
+  zh: "SSH 客户端公钥必须使用 Ed25519 格式"
+10157:
+  en: "SSH client public key does not match private key: {}"
+  zh: "SSH 客户端公钥与私钥不匹配：{}"
+10158:
+  en: "refusing to use a symlink for SSH host keys: {}"
+  zh: "拒绝将符号链接用于 SSH 主机密钥：{}"
+10159:
+  en: "refusing to use symlinks for the shared SSH host key pair"
+  zh: "拒绝将符号链接用作共享 SSH 主机密钥对"
+10160:
+  en: "incomplete shared SSH host key pair: {} and {}"
+  zh: "共享 SSH 主机密钥对不完整：{} 和 {}"
+10161:
+  en: "SSH host public key does not match private key: {}"
+  zh: "SSH 主机公钥与私钥不匹配：{}"
+10162:
+  en: "nft table inet router_lab already exists and is not owned by router-lab"
+  zh: "nft 表 inet router_lab 已存在且不属于 router-lab"
+10163:
+  en: "WAN interface is required when enabling forwarding"
+  zh: "启用转发时必须指定 WAN 接口"
+10164:
+  en: "WAN interface is required when enabling NAT"
+  zh: "启用 NAT 时必须指定 WAN 接口"
+10165:
+  en: "invalid WAN interface name"
+  zh: "WAN 接口名称无效"
+10166:
+  en: "dev-peer is not available"
+  zh: "dev-peer 不可用"
+10167:
+  en: "WAN interface does not exist: {}"
+  zh: "WAN 接口不存在：{}"
+10168:
+  en: "WAN is already enabled on {}; disable it before changing interfaces"
+  zh: "WAN 已在 {} 上启用；请先禁用再更换接口"
+10169:
+  en: "unexpected net.ipv4.ip_forward value: {}"
+  zh: "net.ipv4.ip_forward 的值不符合预期：{}"
+10170:
+  en: "{}; WAN rollback also failed: {}"
+  zh: "{}；WAN 回滚也失败了：{}"
+10171:
+  en: "invalid previous_ip_forward value in WAN state"
+  zh: "WAN 状态中的 previous_ip_forward 值无效"
+10172:
+  en: "cannot determine the libvirt QEMU user"
+  zh: "无法确定 libvirt QEMU 用户"
+10175:
+  en: "could not inspect network interface {}: {}"
+  zh: "无法检查网络接口 {}：{}"
+10176:
+  en: "ip returned invalid link details for {}"
+  zh: "ip 返回的 {} 链路详情无效"
+10177:
+  en: "could not inspect addresses for {}: {}"
+  zh: "无法检查 {} 的地址：{}"
+10178:
+  en: "ip returned invalid address data for {}"
+  zh: "ip 返回的 {} 地址数据无效"
+10179:
+  en: "configured network {} overlaps existing host route {}"
+  zh: "配置的网络 {} 与现有主机路由 {} 重叠"
+10180:
+  en: "ip returned invalid route data"
+  zh: "ip 返回的路由数据无效"
+10181:
+  en: "configured network {} overlaps address {} on {}"
+  zh: "配置的网络 {} 与地址 {}（位于 {}）重叠"
+10182:
+  en: "ip returned invalid address data"
+  zh: "ip 返回的地址数据无效"
+10183:
+  en: "network interface {} already exists and is not owned by router-lab"
+  zh: "网络接口 {} 已存在且不属于 router-lab"
+10184:
+  en: "bridge {} has unexpected addresses: {}"
+  zh: "网桥 {} 存在不符合预期的地址：{}"
+10185:
+  en: "isolated bridge {} must not have a host IP address"
+  zh: "隔离网桥 {} 不能拥有主机 IP 地址"
+10186:
+  en: "invalid dnsmasq pid file {}: {}"
+  zh: "dnsmasq PID 文件 {} 无效：{}"
+10187:
+  en: "cannot read dnsmasq pid file {}: {}"
+  zh: "无法读取 dnsmasq PID 文件 {}：{}"
+10188:
+  en: "invalid dnsmasq process id in {}: {}"
+  zh: "{} 中的 dnsmasq 进程 ID 无效：{}"
+10189:
+  en: "cannot inspect dnsmasq process {}: {}"
+  zh: "无法检查 dnsmasq 进程 {}：{}"
+10190:
+  en: "dnsmasq is running with stale configuration; stop the router-lab network before reconfiguring"
+  zh: "dnsmasq 正在使用过期配置运行；请先停止 router-lab 网络再重新配置"
+10191:
+  en: "{}. The production DHCP service was not changed. If UDP/67 remains in use, manually add bind-interfaces and except-interface=dev-peer to its configuration while preserving its production interface and address pools; validate and restart it yourself. If it serves multiple DHCP interfaces, use one bound instance per interface."
+  zh: "{}。生产环境的 DHCP 服务未被修改。如果 UDP/67 仍被占用，请在保留生产接口和地址池的前提下，手动将 bind-interfaces 和 except-interface=dev-peer 加入其配置，并自行验证和重启。若它服务多个 DHCP 接口，请为每个接口使用独立绑定的实例。"
+10192:
+  en: "dnsmasq did not start; inspect {}"
+  zh: "dnsmasq 未能启动；请检查 {}"
+10193:
+  en: "managed VM {} is outside config.yaml clients count; remove it before changing the count"
+  zh: "受管虚拟机 {} 超出了 config.yaml 的 clients 数量；更改数量前请先移除它"
+10194:
+  en: "refusing to use pre-existing interface {}"
+  zh: "拒绝使用已存在的接口 {}"
+10195:
+  en: "invalid WAN state file"
+  zh: "WAN 状态文件无效"
+10196:
+  en: "dnsmasq did not stop; inspect its process and stop it manually"
+  zh: "dnsmasq 未能停止；请检查其进程并手动停止"
+10197:
+  en: "stop all router-lab virtual machines before taking down their networks"
+  zh: "关闭网络前请先停止所有 router-lab 虚拟机"
+10198:
+  en: "refusing to delete interface {}: ownership marker changed"
+  zh: "拒绝删除接口 {}：所有权标记已改变"
+10199:
+  en: "bridge {} still has attached interfaces; refusing to remove it"
+  zh: "网桥 {} 仍有连接的接口；拒绝移除"
+10200:
+  en: "Btrfs subvolume missing or invalid: {}"
+  zh: "Btrfs 子卷缺失或无效：{}"
+10201:
+  en: "refusing to delete a mounted subvolume: {}"
+  zh: "拒绝删除已挂载的子卷：{}"
+10202:
+  en: "failed to unmount: {}"
+  zh: "卸载失败：{}"
+10203:
+  en: "host DNF cache directory is missing: {}"
+  zh: "主机 DNF 缓存目录缺失：{}"
+10204:
+  en: "post-install script not found: {}"
+  zh: "找不到安装后脚本：{}"
+10205:
+  en: "host os-release must contain ID and VERSION_ID"
+  zh: "主机 os-release 必须包含 ID 和 VERSION_ID"
+10206:
+  en: "only Fedora host is supported now"
+  zh: "目前仅支持 Fedora 主机"
+10207:
+  en: "DNF root must remain writable: {}"
+  zh: "DNF 根子卷必须保持可写：{}"
+10208:
+  en: "invalid or incompatible DNF root metadata: {}"
+  zh: "DNF 根子卷元数据无效或不兼容：{}"
+10209:
+  en: "packages removed from DNF root manifest: {}; manually remove {} and {} to rebuild"
+  zh: "DNF 根子卷清单中移除了软件包：{}；请手动删除 {} 和 {} 后重新构建"
+10210:
+  en: "DNF root metadata exists without its subvolume: {}"
+  zh: "DNF 根子卷不存在，但其元数据仍存在：{}"
+10211:
+  en: "temporary subvolume already exists: {}"
+  zh: "临时子卷已存在：{}"
+10212:
+  en: "initialized root contains nested subvolumes: {}"
+  zh: "初始化后的根目录包含嵌套子卷：{}"
+10213:
+  en: "invalid instance path: {}"
+  zh: "实例路径无效：{}"
+10214:
+  en: "refusing to follow an instance symlink: {}"
+  zh: "拒绝跟随实例中的符号链接：{}"
+10215:
+  en: "invalid or duplicate systemd mount unit for {}: {}"
+  zh: "{} 的 systemd 挂载单元无效或重复：{}"
+10216:
+  en: "refusing to replace an unmanaged unit link: {}"
+  zh: "拒绝替换不受管理的单元链接：{}"
+10217:
+  en: "refusing to replace an unmanaged mount unit: {}"
+  zh: "拒绝替换不受管理的挂载单元：{}"
+10218:
+  en: "base subvolume is not read-only: {}"
+  zh: "基础子卷不是只读的：{}"
+10219:
+  en: "running kernel or modules not found for {}"
+  zh: "找不到 {} 对应的运行中内核或模块"
+10220:
+  en: "host kernel modules are missing from the VM root: {}"
+  zh: "虚拟机根目录中缺少主机内核模块：{}"
+10221:
+  en: "kernel modules already exist without a matching host marker: {}"
+  zh: "内核模块已存在，但没有匹配的主机标记：{}"
+10222:
+  en: "temporary kernel modules already exist: {}"
+  zh: "临时内核模块已存在：{}"
+10223:
+  en: "refusing to use a symlink as an initramfs: {}"
+  zh: "拒绝将符号链接用作 initramfs：{}"
+10224:
+  en: "temporary initramfs already exists: {}"
+  zh: "临时 initramfs 已存在：{}"
+10225:
+  en: "could not query state for {}: {}"
+  zh: "无法查询 {} 的状态：{}"
+10226:
+  en: "virtual machine is not defined: {}"
+  zh: "虚拟机未定义：{}"
+10227:
+  en: "refusing to alter unmanaged libvirt domain {}"
+  zh: "拒绝修改不受管理的 libvirt 域 {}"
+10228:
+  en: "{} did not shut down within {}s; it was not forcibly stopped"
+  zh: "{} 未在 {} 秒内关机；未对其强制停止"
+10229:
+  en: "invalid domain XML for {}: {}"
+  zh: "{} 的域 XML 无效：{}"
+10230:
+  en: "{} has an invalid VSOCK configuration; recreate its definition"
+  zh: "{} 的 VSOCK 配置无效；请重新创建其定义"
+10231:
+  en: "{} lacks virtiofs shared memory; run vm recreate {}"
+  zh: "{} 缺少 virtiofs 共享内存；请运行 vm recreate {}"
+10232:
+  en: "{} has outdated virtiofs shares; run vm recreate {}"
+  zh: "{} 的 virtiofs 共享配置已过期；请运行 vm recreate {}"
+10233:
+  en: "{} has invalid virtiofs shares; run vm recreate {}"
+  zh: "{} 的 virtiofs 共享配置无效；请运行 vm recreate {}"
+10234:
+  en: "virtiofs requires shared_memory: true in config.yaml"
+  zh: "virtiofs 要求 config.yaml 中的 shared_memory 为 true"
+10235:
+  en: "virtiofs shared directory does not exist: {}"
+  zh: "virtiofs 共享目录不存在：{}"
+10236:
+  en: "/dev/kvm is unavailable; enable hardware virtualization for libvirt"
+  zh: "/dev/kvm 不可用；请为 libvirt 启用硬件虚拟化"
+10237:
+  en: "{} does not use direct kernel boot; delete and recreate its definition"
+  zh: "{} 未使用直接内核启动；请删除并重新创建其定义"
+10238:
+  en: "could not read MemAvailable from /proc/meminfo"
+  zh: "无法从 /proc/meminfo 读取 MemAvailable"
+10239:
+  en: "could not determine the state of one or more virtual machines"
+  zh: "无法确定一台或多台虚拟机的状态"
+10240:
+  en: "starting these VMs needs {} GiB plus 2 GiB host reserve; only {:.1f} GiB is available"
+  zh: "启动这些虚拟机需要 {} GiB，另需为主机保留 2 GiB；当前仅有 {:.1f} GiB 可用"
+10241:
+  en: "could not determine the state of {}"
+  zh: "无法确定 {} 的状态"
+10242:
+  en: "permanent data deletion also requires --yes"
+  zh: "永久删除数据还需要指定 --yes"
+10243:
+  en: "stop {} before deleting its definition"
+  zh: "删除定义前请先停止 {}"
+10244:
+  en: "could not confirm {} is stopped after shutdown"
+  zh: "无法确认 {} 在关机后已停止"
+10245:
+  en: "{} is '{}', must be started first"
+  zh: "{} 的状态为 '{}'，必须先启动"
+10246:
+  en: "SSH private key is missing: {}"
+  zh: "缺少 SSH 私钥：{}"
+10247:
+  en: "VSOCK SSH proxy is not executable: {}"
+  zh: "VSOCK SSH 代理不可执行：{}"
+10248:
+  en: "{} is not running"
+  zh: "{} 未运行"
+10249:
+  en: read
+  zh: 读取
+10250:
+  en: write
+  zh: 写入
+10251:
+  en: traverse
+  zh: 遍历
+10252:
+  en: "exit status {}"
+  zh: "退出状态 {}"
+10253:
+  en: "Built read-only base subvolume {}"
+  zh: "已构建只读基础子卷 {}"
+10254:
+  en: "{}: {} ({})"
+  zh: "{}：{}（{}）"
+10255:
+  en: "{}: not built"
+  zh: "{}：尚未构建"
+10256:
+  en: "{} already exists; left unchanged.\n"
+  zh: "{} 已存在；保持不变。\n"
+10257:
+  en: "Created {} (direct kernel boot, {} vCPU, {} GiB RAM).\n"
+  zh: "已创建 {}（直接内核启动，{} 个 vCPU，{} GiB 内存）。\n"
+10258:
+  en: "{} is already running."
+  zh: "{} 已在运行。"
+10259:
+  en: "Started {}."
+  zh: "已启动 {}。"
+10260:
+  en: "Some VMs started before the error: {}"
+  zh: "发生错误前部分虚拟机已启动：{}"
+10261:
+  en: "{} is already stopped."
+  zh: "{} 已停止。"
+10262:
+  en: "Stopped {}; its root filesystem was retained."
+  zh: "已停止 {}；其根文件系统已保留。"
+10263:
+  en: "Deleted retained root for {}."
+  zh: "已删除 {} 保留的根目录。"
+10264:
+  en: "Deleted {} definition and persistent root."
+  zh: "已删除 {} 的定义和持久根目录。"
+10265:
+  en: "Deleted {} definition; root retained."
+  zh: "已删除 {} 的定义；根目录已保留。"
+10266:
+  en: "{}: not defined"
+  zh: "{}：未定义"
+10267:
+  en: "{}: {}"
+  zh: "{}：{}"
+10268:
+  en: "Router lab bridges and DHCP are ready for {} VMs."
+  zh: "Router lab 网桥和 DHCP 已为 {} 台虚拟机准备就绪。"
+10269:
+  en: "Router lab network is not managed by this process."
+  zh: "Router lab 网络不受此进程管理。"
+10270:
+  en: "Router lab network is down."
+  zh: "Router lab 网络已关闭。"
+10271:
+  en: "no host IP"
+  zh: "无主机 IP"
+10272:
+  en: absent
+  zh: 不存在
+10273:
+  en: running
+  zh: 运行中
+10274:
+  en: stopped
+  zh: 已停止
+10275:
+  en: "Simulated WAN is already enabled on {}."
+  zh: "模拟 WAN 已在 {} 上启用。"
+10276:
+  en: "Simulated WAN is enabled via {}; IPv4 forwarding is restricted to dev-peer."
+  zh: "模拟 WAN 已通过 {} 启用；IPv4 转发仅限于 dev-peer。"
+10277:
+  en: "Simulated WAN is down."
+  zh: "模拟 WAN 已关闭。"
+10278:
+  en: "Simulated WAN: enabled on {}"
+  zh: "模拟 WAN：已在 {} 上启用"
+10279:
+  en: "Simulated WAN: disabled"
+  zh: "模拟 WAN：已禁用"
+10280:
+  en: unknown
+  zh: 未知
+10283:
+  en: UP
+  zh: 已连接
+10284:
+  en: DOWN
+  zh: 已断开
+10285:
+  en: UNKNOWN
+  zh: 未知
+10286:
+  en: DORMANT
+  zh: 休眠
+10287:
+  en: LOWERLAYERDOWN
+  zh: 底层链路已断开
+10288:
+  en: NOTPRESENT
+  zh: 不存在
+10289:
+  en: TESTING
+  zh: 测试中
+10290:
+  en: idle
+  zh: 空闲
+10291:
+  en: blocked
+  zh: 阻塞
+10292:
+  en: paused
+  zh: 已暂停
+10293:
+  en: in shutdown
+  zh: 正在关机
+10294:
+  en: shut off
+  zh: 已关机
+10295:
+  en: crashed
+  zh: 已崩溃
+10296:
+  en: pmsuspended
+  zh: 电源管理挂起
+10297:
+  en: no state
+  zh: 无状态
+10298:
+  en: dying
+  zh: 正在退出
+10299:
+  en: shutdown
+  zh: 正在关机
+10300:
+  en: base
+  zh: 基础
+10301:
+  en: "Unused translation IDs:"
+  zh: "未使用的翻译 ID："
+10302:
+  en: "No unused translation IDs."
+  zh: "没有未使用的翻译 ID。"
+10304:
+  en: "Translation not found for: '{}'"
+  zh: "找不到翻译：‘{}’"
+10305:
+  en: "Unsupported language '{}', defaulting to English."
+  zh: "不支持语言“{}”，默认使用英语。"
+10307:
+  en: shutoff
+  zh: 已关机
+10308:
+  en: "SSH session terminated with return code {}"
+  zh: "SSH 会话以返回码 {} 结束"
+10309:
+  en: "VM interface: defaults to WAN for dev-router and LAN for clients"
+  zh: "虚拟机网卡：dev-router 默认 WAN，客户端默认 LAN"
+10310:
+  en: manage host bridges and DHCP
+  zh: 管理主机网桥和 DHCP
+10311:
+  en: create required bridges and start dedicated dnsmasq
+  zh: 创建所需网桥并启动专用 dnsmasq
+10312:
+  en: stop DHCP and remove owned bridges
+  zh: 停止 DHCP 并移除本工具创建的网桥
+10313:
+  en: show bridge and DHCP state
+  zh: 显示网桥和 DHCP 状态
+10314:
+  en: "Invalid network link state: {}"
+  zh: "无效的网络链路状态：{}"
+10315:
+  en: "VM {} has no supported {} interface"
+  zh: "虚拟机 {} 没有受支持的 {} 网卡"
+10316:
+  en: "VM {} must be active to manage its live network link; state: {}"
+  zh: "虚拟机 {} 必须处于活动状态才能管理实时网络链路；当前状态：{}"
+10317:
+  en: "VM {} has no unique {} interface with MAC {} on network {}"
+  zh: "虚拟机 {} 中没有唯一的 {} 网卡，其 MAC 应为 {}、网络应为 {}"
+10318:
+  en: "VM {} {} link did not reach {}; actual state: {}"
+  zh: "虚拟机 {} 的 {} 链路未变为 {}；实际状态：{}"
+10319:
+  en: "{} {} ({}): {}"
+  zh: "{} {}（{}）：{}"
+10320:
+  en: "Invalid link status for VM {} interface {}: {!r}"
+  zh: "虚拟机 {} 的网卡 {} 返回了无效链路状态：{!r}"
+10321:
+  en: "keep_lang must only be used when capture is True."
+  zh: "keep_lang 仅能在 capture 为 True 时使用。"
+10322:
+  en: "{}: not started"
+  zh: "{}：未启动"
+10323:
+  en: "Invalid libvirt network XML for {}: {}"
+  zh: "libvirt 网络 {} 的 XML 无效：{}"
+10324:
+  en: "Libvirt network {} is not the expected router-lab isolated network"
+  zh: "libvirt 网络 {} 不是预期的 router-lab 隔离网络"
+10325:
+  en: "upstream_bridge must be a valid Linux interface name"
+  zh: "upstream_bridge 必须是有效的 Linux 接口名称"
+10326:
+  en: "VM {} has an incompatible network definition; recreate it"
+  zh: "虚拟机 {} 的网络定义不兼容；请重新创建"

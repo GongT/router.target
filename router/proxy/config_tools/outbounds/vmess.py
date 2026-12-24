@@ -3,7 +3,7 @@ from typing import Any, TypedDict
 
 from ....target import dump_json, logger
 from ..data_types.outbound import Outbound
-from ..functions import array_dict_pop, is_dict_empty
+from ..functions import is_dict_empty
 
 
 class VmessOutbound(Outbound):
@@ -61,7 +61,9 @@ class VmessOutbound(Outbound):
             logger.die(f"不支持的 vmess 传输协议: {ltype}")
 
         if not is_dict_empty(body):
-            logger.warning(f"未知 {self.TYPE} 字段: {dump_json(dic, None)} | URL: {url}")
+            logger.warning(
+                f"未知 {self.TYPE} 字段: {dump_json(dic, None)} | URL: {url}"
+            )
 
     @property
     def domains(self):

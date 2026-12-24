@@ -61,7 +61,9 @@ class TuicOutbound(Outbound):
 
         if not is_dict_empty(qs):
             dic = {k: v[0] for k, v in qs.items()}
-            logger.warning(f"未知 {self.TYPE} 字段: {dump_json(dic, None)} | URL: {url}")
+            logger.warning(
+                f"未知 {self.TYPE} 字段: {dump_json(dic, None)} | URL: {url}"
+            )
 
     @property
     def domains(self):

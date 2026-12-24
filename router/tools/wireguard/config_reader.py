@@ -1,7 +1,4 @@
-from errno import EMULTIHOP
-from hmac import new
 from pathlib import Path
-from sys import stderr
 
 
 class Option:
@@ -217,11 +214,11 @@ class Config:
         for section in sections:
             if section.section_title:
                 yield f"[{section.section_title}]"
-            last_line =''
+            last_line = ""
             for last_line in section.itr_lines():
                 yield last_line
-            if last_line != '':
-                yield ''
+            if last_line != "":
+                yield ""
 
     def to_string(self):
         if not self._info:

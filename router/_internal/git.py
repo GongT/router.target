@@ -1,7 +1,7 @@
 import os
 import re
 from pathlib import Path
-from shutil import copy, move, rmtree
+from shutil import copy, rmtree
 from sys import argv
 
 from github import Github
