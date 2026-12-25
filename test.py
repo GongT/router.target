@@ -1,10 +1,13 @@
-from pprint import pprint
+from router.low import execute
 
-from router.config_file import KeyValueConfig
 
-if __name__ == "__main__":
-    config = KeyValueConfig("services/pppoe/pppoe.service")
-    config.load()
-    config.set("X-Container.wow-such", "doge")
-    config.commit("/tmp/xxx.service")
-    pprint(config.sections, width=120, indent=4, compact=False)
+def Func1() -> None:
+    execute.run(["bash", "-c", "echo Hello World; exit 1"])
+    raise BaseExceptionGroup("batch failed", [ValueError("bad"), KeyboardInterrupt()])
+
+
+def Func2() -> None:
+    Func1()
+
+
+Func2()

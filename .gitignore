@@ -11,5 +11,8 @@ __pycache__
 poetry.lock
 .development
 
-
+*.mo
+locales/i18n.pot
 /cockpit-extension
+ 
+old/

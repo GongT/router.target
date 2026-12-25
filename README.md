@@ -1,15 +1,9 @@
+![docs/logo.svg](docs/logo.svg)
+
 # router.target
 
-# Generic Linux As A Router
-
-![docs/logo.svg](docs/logo.svg)
+Generic Linux As A Router
 
 ### Install
 
 ### Development
-
-Format Python files in `scripts` and `router` with:
-
-```sh
-poetry run format
-```

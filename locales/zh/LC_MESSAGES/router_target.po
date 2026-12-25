@@ -1,0 +1,75 @@
+# Chinese translations for PACKAGE package
+# PACKAGE 软件包的简体中文翻译.
+# Copyright (C) 2026 THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 01:42+0800\n"
+"PO-Revision-Date: 2026-12-25 01:42+0800\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: zh\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: router/installer/early/package_manager.py:43
+#, python-brace-format
+msgid "Installing packages: {0}"
+msgstr "安装软件包: {0}"
+
+#: router/installer/early/package_manager.py:52
+#, python-brace-format
+msgid "Command failed with exit code {0}"
+msgstr "命令失败，退出代码为 {0}"
+
+#: router/installer/early/package_manager.py:108
+#: router/installer/early/package_manager.py:111
+#, python-brace-format
+msgid "Unsupported distribution: {0}"
+msgstr "不支持的发行版：{0}"
+
+#: router/installer/early/package_manager.py:111
+msgid "Unknown"
+msgstr "未知"
+
+#: router/installer/early/package_manager.py:130
+#, python-brace-format
+msgid "Executable '{0}' still not found after installation"
+msgstr "安装后仍未找到可执行文件“{0}”"
+
+#: router/installer/early/prepare.py:21
+#, python-brace-format
+msgid "Unsupported platform: {0}"
+msgstr "不支持的平台：{0}"
+
+#: router/installer/early/prepare.py:24
+msgid "This script must be run as root"
+msgstr "此脚本必须以 root 用户运行"
+
+#: router/low/execute.py:42 router/low/execute.py:69 router/low/execute.py:88
+#, python-brace-format
+msgid "Spawn command: {0}"
+msgstr "启动命令：{0}"
+
+#: router/low/execute.py:54 router/low/execute.py:57
+#, python-brace-format
+msgid "Command returned with non-zero exit status: {0}"
+msgstr "命令以非零退出状态返回：{0}"
+
+#: router/low/execute.py:60 router/low/execute.py:80 router/low/execute.py:102
+#, python-brace-format
+msgid "Process startup failed: {0}"
+msgstr "进程启动失败：{0}"
+
+#: router/low/execute.py:98
+msgid "Program Output"
+msgstr "程序输出"
+
+#: router/low/stack_trace.py:150
+msgid "Unhandled Exception"
+msgstr "未处理的异常"
